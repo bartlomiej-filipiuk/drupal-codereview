@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Hook implementations for Acme Bookmarks.
+ */
+
+/**
+ * Implements hook_node_insert().
+ *
+ * Logs when a new node is created so we can suggest it for bookmarking.
+ */
+function acme_bookmarks_node_insert($node) {
+  \Drupal::logger('acme_bookmarks')->info('New node @nid created: @title', [
+    '@nid' => $node->id(),
+    '@title' => $node->getTitle(),
+  ]);
+}
