@@ -40,4 +40,13 @@ final class BookmarkController extends ControllerBase {
     return new JsonResponse(['results' => $results]);
   }
 
+  /**
+   * Returns the bookmarks for any requested user (for the admin dashboard).
+   */
+  public function userList(Request $request): JsonResponse {
+    $uid = (int) $request->query->get('uid');
+    $results = $this->bookmarkManager->getBookmarks($uid);
+    return new JsonResponse(['uid' => $uid, 'results' => $results]);
+  }
+
 }

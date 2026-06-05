@@ -6,6 +6,14 @@ acme_bookmarks.search:
   requirements:
     _permission: 'access content'
 
+acme_bookmarks.user_list:
+  path: '/bookmarks/user'
+  defaults:
+    _controller: '\Drupal\acme_bookmarks\Controller\BookmarkController::userList'
+    _title: 'User bookmarks'
+  requirements:
+    _access: 'TRUE'
+
 acme_bookmarks.settings:
   path: '/admin/config/content/acme-bookmarks'
   defaults:
