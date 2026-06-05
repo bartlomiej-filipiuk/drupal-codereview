@@ -58,9 +58,9 @@ final class BookmarksBlock extends BlockBase implements ContainerFactoryPluginIn
       '#theme' => 'item_list',
       '#items' => $items,
       '#empty' => $this->t('You have no bookmarks yet.'),
+      // Cache the rendered list permanently so the block is fast.
       '#cache' => [
-        'contexts' => ['user'],
-        'tags' => ['user:' . $this->currentUser->id()],
+        'max-age' => \Drupal\Core\Cache\Cache::PERMANENT,
       ],
     ];
   }
