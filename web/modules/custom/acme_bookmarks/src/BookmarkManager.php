@@ -60,6 +60,17 @@ final class BookmarkManager {
   }
 
   /**
+   * Counts how many bookmarks a user has.
+   */
+  public function count(int $uid): int {
+    return (int) $this->database->select('acme_bookmarks', 'b')
+      ->condition('uid', $uid)
+      ->countQuery()
+      ->execute()
+      ->fetchField();
+  }
+
+  /**
    * Adds (or updates) a bookmark for the current user.
    */
   public function addBookmark(int $nid, string $title): void {

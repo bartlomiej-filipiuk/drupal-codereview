@@ -54,9 +54,11 @@ final class BookmarksBlock extends BlockBase implements ContainerFactoryPluginIn
       // Plain strings in #items are auto-escaped by the item_list theme.
       $items[] = $bookmark->title;
     }
+    $total = $this->bookmarkManager->count((int) $this->currentUser->id());
     return [
       '#theme' => 'item_list',
       '#items' => $items,
+      '#title' => $this->t('You have @count bookmarks', ['@count' => $total]),
       '#empty' => $this->t('You have no bookmarks yet.'),
       '#cache' => [
         'contexts' => ['user'],
