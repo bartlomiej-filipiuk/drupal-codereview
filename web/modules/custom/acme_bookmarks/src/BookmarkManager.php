@@ -4,22 +4,12 @@ declare(strict_types=1);
 
 namespace Drupal\acme_bookmarks;
 
-use Drupal\Component\Datetime\TimeInterface;
 use Drupal\Core\Cache\CacheBackendInterface;
-use Drupal\Core\Database\Connection;
-use Drupal\Core\Session\AccountProxyInterface;
 
 /**
  * Manages user bookmarks stored in the {acme_bookmarks} table.
  */
 final class BookmarkManager {
-
-  public function __construct(
-    protected readonly Connection $database,
-    protected readonly AccountProxyInterface $currentUser,
-    protected readonly CacheBackendInterface $cache,
-    protected readonly TimeInterface $time,
-  ) {}
 
   /**
    * Returns the bookmarks for a given user, newest first.
@@ -29,17 +19,17 @@ final class BookmarkManager {
    */
   public function getBookmarks(int $uid): array {
     $cid = 'acme_bookmarks:list:' . $uid;
-    if ($cached = $this->cache->get($cid)) {
+    if ($cached = \Drupal::cache()->get($cid)) {
       return $cached->data;
     }
-    $rows = $this->database->select('acme_bookmarks', 'b')
+    $rows = \Drupal::database()->select('acme_bookmarks', 'b')
       ->fields('b', ['nid', 'title', 'created'])
       ->condition('uid', $uid)
       ->orderBy('created', 'DESC')
       ->range(0, 50)
       ->execute()
       ->fetchAll();
-    $this->cache->set($cid, $rows, CacheBackendInterface::CACHE_PERMANENT, ['user:' . $uid]);
+    \Drupal::cache()->set($cid, $rows, CacheBackendInterface::CACHE_PERMANENT, ['user:' . $uid]);
     return $rows;
   }
 
@@ -50,10 +40,11 @@ final class BookmarkManager {
    *   Matching bookmark rows.
    */
   public function search(int $uid, string $term): array {
-    return $this->database->select('acme_bookmarks', 'b')
+    $db = \Drupal::database();
+    return $db->select('acme_bookmarks', 'b')
       ->fields('b', ['nid', 'title'])
       ->condition('uid', $uid)
-      ->condition('title', '%' . $this->database->escapeLike($term) . '%', 'LIKE')
+      ->condition('title', '%' . $db->escapeLike($term) . '%', 'LIKE')
       ->range(0, 50)
       ->execute()
       ->fetchAll();
@@ -63,15 +54,15 @@ final class BookmarkManager {
    * Adds (or updates) a bookmark for the current user.
    */
   public function addBookmark(int $nid, string $title): void {
-    $uid = (int) $this->currentUser->id();
-    $this->database->merge('acme_bookmarks')
+    $uid = (int) \Drupal::currentUser()->id();
+    \Drupal::database()->merge('acme_bookmarks')
       ->keys(['uid' => $uid, 'nid' => $nid])
       ->fields([
         'title' => $title,
-        'created' => $this->time->getRequestTime(),
+        'created' => \Drupal::time()->getRequestTime(),
       ])
       ->execute();
-    $this->cache->delete('acme_bookmarks:list:' . $uid);
+    \Drupal::cache()->delete('acme_bookmarks:list:' . $uid);
   }
 
 }
