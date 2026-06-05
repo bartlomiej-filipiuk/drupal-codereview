@@ -1,0 +1,57 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @file
+ * Install/schema for Acme Bookmarks.
+ */
+
+/**
+ * Implements hook_schema().
+ */
+function acme_bookmarks_schema(): array {
+  $schema['acme_bookmarks'] = [
+    'description' => 'Stores per-user bookmarks of nodes.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+      ],
+      'uid' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'The user who owns the bookmark.',
+      ],
+      'nid' => [
+        'type' => 'int',
+        'unsigned' => TRUE,
+        'not null' => TRUE,
+        'default' => 0,
+        'description' => 'The bookmarked node id.',
+      ],
+      'title' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'not null' => TRUE,
+        'default' => '',
+      ],
+      'created' => [
+        'type' => 'int',
+        'not null' => TRUE,
+        'default' => 0,
+      ],
+    ],
+    'primary key' => ['id'],
+    'unique keys' => [
+      'uid_nid' => ['uid', 'nid'],
+    ],
+    'indexes' => [
+      'uid_created' => ['uid', 'created'],
+    ],
+  ];
+  return $schema;
+}

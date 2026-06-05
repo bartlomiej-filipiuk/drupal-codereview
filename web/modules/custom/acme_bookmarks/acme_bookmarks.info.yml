@@ -1,0 +1,8 @@
+name: 'Acme Bookmarks'
+type: module
+description: 'Lets users bookmark nodes and view them in a block.'
+package: 'Acme'
+core_version_requirement: ^11
+dependencies:
+  - 'drupal:node'
+  - 'drupal:user'

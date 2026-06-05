@@ -1,0 +1,5 @@
+/vendor/
+/web/sites/*/files/
+/web/sites/*/settings.local.php
+.DS_Store
+*.log

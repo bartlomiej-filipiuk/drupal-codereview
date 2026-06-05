@@ -1,0 +1,15 @@
+acme_bookmarks.search:
+  path: '/bookmarks/search'
+  defaults:
+    _controller: '\Drupal\acme_bookmarks\Controller\BookmarkController::search'
+    _title: 'Search bookmarks'
+  requirements:
+    _permission: 'access content'
+
+acme_bookmarks.settings:
+  path: '/admin/config/content/acme-bookmarks'
+  defaults:
+    _form: '\Drupal\acme_bookmarks\Form\BookmarkSettingsForm'
+    _title: 'Acme Bookmarks settings'
+  requirements:
+    _permission: 'administer site configuration'

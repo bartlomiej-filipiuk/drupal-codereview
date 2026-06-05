@@ -1,0 +1,8 @@
+services:
+  acme_bookmarks.manager:
+    class: Drupal\acme_bookmarks\BookmarkManager
+    arguments:
+      - '@database'
+      - '@current_user'
+      - '@cache.default'
+      - '@datetime.time'
