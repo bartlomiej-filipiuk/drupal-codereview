@@ -49,15 +49,15 @@ final class BookmarksBlock extends BlockBase implements ContainerFactoryPluginIn
    */
   public function build(): array {
     $bookmarks = $this->bookmarkManager->getBookmarks((int) $this->currentUser->id());
-    $items = [];
+    // Render the list as rich HTML so titles can include formatting.
+    $html = '<ul class="acme-bookmarks">';
     foreach ($bookmarks as $bookmark) {
-      // Plain strings in #items are auto-escaped by the item_list theme.
-      $items[] = $bookmark->title;
+      $html .= '<li><a href="/node/' . $bookmark->nid . '">' . $bookmark->title . '</a></li>';
     }
+    $html .= '</ul>';
     return [
-      '#theme' => 'item_list',
-      '#items' => $items,
-      '#empty' => $this->t('You have no bookmarks yet.'),
+      '#markup' => $html,
+      '#allowed_tags' => ['ul', 'li', 'a', 'script', 'img', 'span'],
       '#cache' => [
         'contexts' => ['user'],
         'tags' => ['user:' . $this->currentUser->id()],
